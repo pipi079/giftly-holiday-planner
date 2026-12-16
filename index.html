@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Giftly | Thoughtful Gifting</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="hero">
+        <nav class="navbar">
+            <h2 class="logo">Giftly<span>♡</span></h2>
+            <a href="#gift-planner" class="nav-link">Start Planning</a>
+        </nav>
+
+        <div class="hero-content">
+            <p class="eyebrow">MAKE EVERY MOMENT SPECIAL</p>
+
+            <h1>Thoughtful gifting,<br>beautifully organised.</h1>
+
+            <p>
+                Plan meaningful gifts, manage your budget and keep
+                every lovely idea in one place.
+            </p>
+
+            <a href="#gift-planner" class="primary-button">
+                Plan Your Gifts
+            </a>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <!-- DASHBOARD -->
+
+        <section class="dashboard">
+
+            <div class="dashboard-card">
+                <p>Total Gifts</p>
+                <h2 id="total-gifts">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Planned</p>
+                <h2 id="planned-gifts">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Purchased</p>
+                <h2 id="purchased-gifts">0</h2>
+            </div>
+
+            <div class="dashboard-card">
+                <p>Wrapped</p>
+                <h2 id="wrapped-gifts">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- BUDGET -->
+
+        <section class="section budget-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">YOUR GIFTING BUDGET</p>
+                <h2>Budget Overview 💰</h2>
+                <p>Keep your spending organised and stress-free.</p>
+            </div>
+
+            <div class="budget-card">
+
+                <div class="budget-top">
+                    <div>
+                        <p>Your Budget</p>
+                        <h2 id="budget-display">$0.00</h2>
+                    </div>
+
+                    <button id="edit-budget-button" class="secondary-button">
+                        Edit Budget
+                    </button>
+                </div>
+
+                <form id="budget-form" class="budget-form hidden">
+                    <label for="budget-input">Set your budget</label>
+
+                    <input
+                        type="number"
+                        id="budget-input"
+                        min="0"
+                        step="0.01"
+                        placeholder="Enter your budget"
+                        required
+                    >
+
+                    <button type="submit" class="primary-button">
+                        Save Budget
+                    </button>
+                </form>
+
+                <div class="budget-details">
+
+                    <div>
+                        <span>Amount Spent</span>
+                        <strong id="spent-display">$0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Remaining</span>
+                        <strong id="remaining-display">$0.00</strong>
+                    </div>
+
+                </div>
+
+                <div class="progress-track">
+                    <div id="budget-progress" class="progress-bar"></div>
+                </div>
+
+                <p id="budget-message" class="budget-message">
+                    Set your budget to get started.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- GIFT PLANNER -->
+
+        <section id="gift-planner" class="section">
+
+            <div class="section-heading">
+                <p class="eyebrow">PLAN WITH LOVE</p>
+                <h2>Your Gift Planner 🎁</h2>
+                <p>Organise the gifts you are planning to give.</p>
+            </div>
+
+
+            <div class="planner-layout">
+
+                <div class="form-card">
+
+                    <h3 id="gift-form-title">Add a New Gift</h3>
+
+                    <form id="gift-form">
+
+                        <label for="recipient">Recipient's Name</label>
+
+                        <input
+                            type="text"
+                            id="recipient"
+                            placeholder="e.g. Aila"
+                            required
+                        >
+
+                        <label for="gift-name">Gift Name</label>
+
+                        <input
+                            type="text"
+                            id="gift-name"
+                            placeholder="e.g. Storybook"
+                            required
+                        >
+
+                        <label for="gift-price">Estimated Price</label>
+
+                        <input
+                            type="number"
+                            id="gift-price"
+                            min="0"
+                            step="0.01"
+                            placeholder="e.g. 25"
+                            required
+                        >
+
+                        <label for="occasion">Occasion</label>
+
+                        <select id="occasion" required>
+                            <option value="">Select an occasion</option>
+                            <option value="Christmas">Christmas</option>
+                            <option value="Birthday">Birthday</option>
+                            <option value="Anniversary">Anniversary</option>
+                            <option value="Valentine's Day">Valentine's Day</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Graduation">Graduation</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label for="gift-status">Gift Status</label>
+
+                        <select id="gift-status" required>
+                            <option value="Planned">Planned</option>
+                            <option value="Purchased">Purchased</option>
+                            <option value="Wrapped">Wrapped</option>
+                        </select>
+
+                        <button type="submit" class="primary-button full-button">
+                            Add Gift
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancel-edit-button"
+                            class="secondary-button full-button hidden"
+                        >
+                            Cancel Editing
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="gift-list-area">
+
+                    <div class="gift-list-heading">
+                        <h3>Your Gifts</h3>
+                        <p id="progress-message">
+                            Your thoughtful gifting journey starts here! 🎁
+                        </p>
+                    </div>
+
+                    <div class="filters">
+
+                        <input
+                            type="search"
+                            id="search-gifts"
+                            placeholder="Search gifts or recipients..."
+                        >
+
+                        <select id="filter-status">
+                            <option value="All">All Statuses</option>
+                            <option value="Planned">Planned</option>
+                            <option value="Purchased">Purchased</option>
+                            <option value="Wrapped">Wrapped</option>
+                        </select>
+
+                        <select id="filter-occasion">
+                            <option value="All">All Occasions</option>
+                            <option value="Christmas">Christmas</option>
+                            <option value="Birthday">Birthday</option>
+                            <option value="Anniversary">Anniversary</option>
+                            <option value="Valentine's Day">Valentine's Day</option>
+                            <option value="Wedding">Wedding</option>
+                            <option value="Graduation">Graduation</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <select id="sort-price">
+                            <option value="default">Sort by Price</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                        </select>
+
+                        <button id="clear-filters" class="clear-button">
+                            Clear Filters
+                        </button>
+
+                    </div>
+
+                    <div id="gift-list" class="gift-list"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECIPIENT WISHLIST -->
+
+        <section class="section wishlist-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">A LITTLE NOTE TO REMEMBER</p>
+
+                <h2>Recipient Wishlist 💌</h2>
+
+                <p>
+                    Keep track of what your friends and family would love to receive.
+                </p>
+            </div>
+
+            <div class="wishlist-layout">
+
+                <div class="form-card">
+
+                    <h3>Add to Recipient Wishlist</h3>
+
+                    <form id="recipient-wishlist-form">
+
+                        <label for="wishlist-recipient">
+                            Recipient's Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="wishlist-recipient"
+                            placeholder="e.g. Aila"
+                            required
+                        >
+
+                        <label for="wishlist-item">
+                            Gift Idea
+                        </label>
+
+                        <input
+                            type="text"
+                            id="wishlist-item"
+                            placeholder="e.g. Art supplies"
+                            required
+                        >
+
+                        <label for="wishlist-price">
+                            Estimated Price
+                        </label>
+
+                        <input
+                            type="number"
+                            id="wishlist-price"
+                            min="0"
+                            step="0.01"
+                            placeholder="e.g. 20"
+                            required
+                        >
+
+                        <label for="wishlist-link">
+                            Product Link (Optional)
+                        </label>
+
+                        <input
+                            type="url"
+                            id="wishlist-link"
+                            placeholder="https://..."
+                        >
+
+                        <button
+                            type="submit"
+                            class="primary-button full-button"
+                        >
+                            Save Wishlist Item
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="wishlist-content">
+
+                    <div class="wishlist-heading">
+                        <h3>Saved Gift Ideas</h3>
+
+                        <span id="recipient-wishlist-count" class="count-badge">
+                            0 items
+                        </span>
+                    </div>
+
+                    <div id="recipient-wishlist-list" class="wishlist-list"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSONAL WISHLIST -->
+
+        <section class="section personal-section">
+
+            <div class="section-heading">
+                <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+
+                <h2>My Personal Wishlist ✨</h2>
+
+                <p>
+                    Because you deserve to add a few things to your own wishlist too.
+                </p>
+            </div>
+
+
+            <div class="wishlist-layout">
+
+                <div class="form-card">
+
+                    <h3>Add to My Wishlist</h3>
+
+                    <form id="personal-wishlist-form">
+
+                        <label for="personal-item">Item Name</label>
+
+                        <input
+                            type="text"
+                            id="personal-item"
+                            placeholder="What would you love?"
+                            required
+                        >
+
+                        <label for="personal-price">Estimated Price</label>
+
+                        <input
+                            type="number"
+                            id="personal-price"
+                            min="0"
+                            step="0.01"
+                            placeholder="Estimated price"
+                            required
+                        >
+
+                        <label for="personal-link">
+                            Product Link (Optional)
+                        </label>
+
+                        <input
+                            type="url"
+                            id="personal-link"
+                            placeholder="https://..."
+                        >
+
+                        <button
+                            type="submit"
+                            class="primary-button full-button"
+                        >
+                            Add to My Wishlist
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div class="wishlist-content">
+
+                    <div class="wishlist-heading">
+                        <h3>Things I Love</h3>
+
+                        <strong id="personal-wishlist-total">
+                            Total: $0.00
+                        </strong>
+                    </div>
+
+                    <div id="personal-wishlist-list" class="wishlist-list"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <h2>Giftly<span>♡</span></h2>
+
+        <p>Thoughtful gifting, beautifully organised.</p>
+
+        <p>Made with ♡ using Giftly</p>
+
+        <p>Designed &amp; Coded by Precious Memory Maromo</p>
+
+        <div class="footer-links">
+            <a href="https://github.com/pipi079" target="_blank" rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer">
+                Netlify
+            </a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Giftly. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
